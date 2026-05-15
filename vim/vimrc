@@ -18,7 +18,7 @@ Plug 'vim-airline/vim-airline-themes'
 
 " Theme
 " Plug 'jaredgorski/spacecamp'
-Plug 'morhetz/gruvbox'
+Plug 'sainnhe/sonokai'
 
 " Editing helper
 Plug 'jiangmiao/auto-pairs'
@@ -29,6 +29,11 @@ Plug 'preservim/vim-markdown'
 " Undo history
 Plug 'mbbill/undotree'
 
+"smart comment 
+Plug 'tpope/vim-commentary'
+
+"Indent line
+Plug 'Yggdroot/indentLine'
 call plug#end()
 
 " =========================
@@ -39,7 +44,15 @@ syntax on
 filetype plugin indent on
 
 set number relativenumber
-set mouse=a
+set conceallevel=0
+"If the ssh is activated then use the set mouse none and copy via
+"ctrl+shiftr+C  and paste ctrl+shift+v
+if exists('$SSH_CONNECTION')
+    set mouse=
+else
+    set mouse=a
+    set clipboard=unnamedplus
+endif
 
 set expandtab
 set tabstop=4
@@ -56,11 +69,35 @@ set wildmenu
 set wildmode=longest,list,full
 
 "colorscheme spacecamp
-set termguicolors
 set background=dark
 
-let g:gruvbox_contrast_dark='medium'
-colorscheme gruvbox
+let g:sonokai_style = 'andromeda'
+"The below are the different styles of the sonokai_style
+"default
+"atlantis
+"andromeda
+"shusia
+"maia
+"espresso
+let g:sonokai_better_performance = 1
 
-" let g:airline_theme='ravenpower'
-let g:airline_theme='gruvbox'
+colorscheme sonokai
+
+
+highlight LineNr ctermfg=220 guifg=#ffd700
+
+
+let g:airline_theme='sonokai'
+
+"Cursor Line 
+set termguicolors
+set cursorline
+
+highlight CursorLine ctermbg=238 guibg=#3b4261
+highlight CursorLineNr ctermfg=51 guifg=#00ffff gui=bold
+highlight LineNr ctermfg=213 guifg=#ff79c6
+highlight Comment guifg=#50fa7b gui=italic
+
+let g:indentLine_char = '│'
+highlight IndentLine guifg=#3b4261 ctermfg=239
+
