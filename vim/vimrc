@@ -1,2 +1,66 @@
-#This is a vimrc file i am making to create a hassle free vim use experience
-#as vs code
+" ln -s ~/dotfiles/vim/vimrc ~/.vimrc ( This command is enabled and so the 2 files are synced means they are same )
+set nocompatible
+" =========================
+" vim-plug auto install
+" =========================
+let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
+
+if empty(glob(data_dir . '/autoload/plug.vim'))
+    silent execute '!curl -fLo ' . data_dir . '/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+    autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
+call plug#begin()
+
+" UI
+Plug 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline-themes'
+
+" Theme
+" Plug 'jaredgorski/spacecamp'
+Plug 'morhetz/gruvbox'
+
+" Editing helper
+Plug 'jiangmiao/auto-pairs'
+
+" Markdown
+Plug 'preservim/vim-markdown'
+
+" Undo history
+Plug 'mbbill/undotree'
+
+call plug#end()
+
+" =========================
+" BASIC SETTINGS
+" =========================
+
+syntax on
+filetype plugin indent on
+
+set number relativenumber
+set mouse=a
+
+set expandtab
+set tabstop=4
+set shiftwidth=4
+set smartindent
+
+set hlsearch
+set incsearch
+set ignorecase
+set smartcase
+
+set scrolloff=5
+set wildmenu
+set wildmode=longest,list,full
+
+"colorscheme spacecamp
+set termguicolors
+set background=dark
+
+let g:gruvbox_contrast_dark='medium'
+colorscheme gruvbox
+
+" let g:airline_theme='ravenpower'
+let g:airline_theme='gruvbox'
