@@ -1,3 +1,24 @@
+-- 🚀 Performance tweaks for LPC / remote systems
+
+-- Disable unused providers
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_node_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_perl_provider = 0
+
+-- Disable netrw (file explorer)
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
+-- Move swap/undo/shada to local tmp (VERY IMPORTANT on NFS like LPC)
+vim.opt.directory = "/tmp/nvim/swap//"
+vim.opt.undodir = "/tmp/nvim/undo//"
+vim.opt.backupdir = "/tmp/nvim/backup//"
+vim.opt.viewdir = "/tmp/nvim/view//"
+
+-- Reduce shada size
+vim.opt.shada = "!,'100,<50,s10,h"
+
 -- Line numbers
 vim.opt.number = true
 vim.opt.relativenumber = true

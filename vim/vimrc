@@ -34,6 +34,7 @@ Plug 'tpope/vim-commentary'
 
 "Indent line
 Plug 'Yggdroot/indentLine'
+
 call plug#end()
 
 " =========================
@@ -100,4 +101,9 @@ highlight Comment guifg=#50fa7b gui=italic
 
 let g:indentLine_char = '│'
 highlight IndentLine guifg=#3b4261 ctermfg=239
+
+
+" Set leader key (optional but recommended)
+let mapleader=" "
+nnoremap <leader>n :set number! relativenumber!<CR>
 
