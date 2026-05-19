@@ -41,5 +41,8 @@ Plug 'mbbill/undotree', { 'on': 'UndotreeToggle' }
 " Commenting
 Plug 'tpope/vim-commentary'
 
+" Indentation Line 
+Plug 'Yggdroot/indentLine'
+
 call plug#end()
 ]])
